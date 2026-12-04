@@ -16,13 +16,20 @@ def compute_status(
 ) -> str:
     # TODO 1: last_run이 있고 status가 "failed"면 "degraded"
     #         (None일 때 last_run["status"]를 읽으면 안 된다! 순서 주의)
-
+    if last_run is not None and last_run["status"] == "failed":
+        return "degraded"
+    
     # TODO 2: last_watered_at이 None이면 "degraded"
+    if last_watered_at is None:
+        return "degraded"
 
     # TODO 3: now - last_watered_at 이 DRY_AFTER '이상'이면 "degraded"
+    if now - last_watered_at >= DRY_AFTER:
+        return "degraded"
 
     # TODO 4: 그 밖에는 "ok"
-    pass  # 코드 작성 후 삭제
+    return "ok"
+    # pass  # 코드 작성 후 삭제
 
 
 # TODO 5: 직접 쓰는 테스트 데이터
@@ -35,4 +42,10 @@ def compute_status(
 #     - last_run이 failed인 줄, last_run이 None인 줄
 #   한 줄에 튜플 하나씩!
 MY_CASES = [
+    ({"status": "success"}, 24, "degraded"),
+    ({"status": "failed"}, 1, "degraded"),
+    ({"status": "success"}, 10, "ok"),
+    ({"status": "success"}, 23.9, "ok"),
+    ({"status": "success"}, 24.1, "degraded"),
+    (None, None, "degraded")
 ]
