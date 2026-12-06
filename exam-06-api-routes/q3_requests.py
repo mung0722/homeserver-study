@@ -15,4 +15,14 @@ B3. 요청 시나리오 직접 쓰기 - 상태 코드 연습
 
 # TODO: 한 줄에 튜플 하나씩, 8줄 이상
 MY_REQUESTS = [
+    ("GET", "/health", "good", 200),
+    ("POST", "/orders", None, 401),
+    ("POST", "/orders", "wrong", 401),
+    ("GET", "/orders?limit=5", "good", 200),
+    ("POST", "/orders/abc", "good", 405),
+    ("GET", "/orders/abcd", "good", 422),
+    ("GET", "/orders?limit=200", "good", 422),
+    ("GET", "/orders/1", "good", 404),
+    ("POST", "/orders", "good", 202),
+    ("GET", "/orders/1", None, 200)
 ]
