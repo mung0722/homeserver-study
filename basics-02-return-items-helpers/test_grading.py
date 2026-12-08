@@ -24,6 +24,7 @@ def test_q1_first_negative():
 def test_q1_zero_is_not_negative():
     first_negative = load("q1_first").first_negative
 
+    assert first_negative([0, -3]) == -3
     assert first_negative([0]) is None
 
 
@@ -82,6 +83,7 @@ def test_q2_zero_and_negative_scores():
 def test_q2_empty():
     best_student = load("q2_best").best_student
 
+    assert best_student({"가": 1}) == "가"
     assert best_student({}) is None
 
 
@@ -105,6 +107,7 @@ def test_q3_found():
 def test_q3_missing_key_or_section():
     get_setting = load("q3_nested").get_setting
 
+    assert get_setting(UNITS, "Service", "Type") == "oneshot"
     assert get_setting(UNITS, "Service", "Restart") is None
     assert get_setting(UNITS, "Install", "WantedBy") is None
     assert get_setting(UNITS, "Unit", "Description") is None      # 칸 자체가 없음
