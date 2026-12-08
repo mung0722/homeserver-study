@@ -10,11 +10,18 @@ has_setting(...): get_setting 결과가 None이 아니면 True
 
 def get_setting(units: dict, section: str, key: str) -> str | None:
     # TODO 1: units에서 section 칸을 꺼낸다. 없으면 빈 dict {} 를 대신 쓴다. (.get의 기본값)
+    unit = units.get(section, {})
 
     # TODO 2: 그 칸에서 key를 .get으로 꺼내 돌려준다.
-    pass  # 코드 작성 후 삭제
+    return unit.get(key)
+    # pass  # 코드 작성 후 삭제
 
 
 def has_setting(units: dict, section: str, key: str) -> bool:
     # TODO 3: get_setting을 재사용한다.
-    pass  # 코드 작성 후 삭제
+    if get_setting(units, section, key) is not None:
+        return True
+
+    return False
+
+    # pass  # 코드 작성 후 삭제
