@@ -12,6 +12,8 @@ group(text):
 
 def group(text: str) -> dict[str, list[str]]:
     # TODO 1: 결과 dict, '지금 칸' 기억 변수(처음엔 None)를 만든다.
+    result = {}
+    now = None
 
     # TODO 2: text.splitlines()로 한 줄씩 돌면서
     #   - 앞뒤 공백을 지운다.
@@ -22,6 +24,22 @@ def group(text: str) -> dict[str, list[str]]:
     #         continue
     #   - 지금 칸이 None이면 continue
     #   - 그 밖에는 지금 칸의 list에 append
+    for i in text.splitlines():
+        i = i.strip()
+        if i == "":
+            continue
+
+        if i.startswith("[") and i.endswith("]"):
+            now = i[1:-1]
+            if now not in result:
+                result[now] = []
+            continue
+
+        if now == None:
+            continue
+
+        result[now].append(i)
 
     # TODO 3: 결과를 돌려준다.
-    pass  # 코드 작성 후 삭제
+    return result
+    # pass  # 코드 작성 후 삭제
