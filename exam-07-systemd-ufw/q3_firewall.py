@@ -4,6 +4,7 @@ B3. 방화벽 경비원 - ufw가 '들어오는 연결'을 판정하는 방법 �
 규칙은 문제지(README.md) B3 참고
 """
 # TODO 1: 주소 범위를 다루는 표준 모듈 ipaddress 를 가져온다.
+import ipaddress
 
 
 # 엔백이의 실제 규칙 (완성본, 수정 금지)
@@ -32,7 +33,20 @@ def rule_matches(rule: dict, packet: dict) -> bool:
     #       packet의 source(주소)가 rule의 source(범위) 안에 없으면 False
     #       (글자 비교 금지! ipaddress.ip_address / ip_network 와 in 을 쓸 것)
     #   - 셋 다 통과하면 True
-    pass  # 코드 작성 후 삭제
+    if rule["interface"] is not None and rule["interface"] != packet["interface"]:
+        return False
+
+    if rule["port"] is not None and rule["port"] != packet["port"]:
+        return False
+    if rule["source"] is not None:
+        address = ipaddress.ip_address(packet["source"])
+        network = ipaddress.ip_network(rule["source"])
+
+        if address not in network:
+            return False
+    return True
+    
+    # pass  # 코드 작성 후 삭제
 
 
 def is_allowed(rules: list[dict], packet: dict) -> bool:
@@ -40,7 +54,13 @@ def is_allowed(rules: list[dict], packet: dict) -> bool:
     #   - packet의 interface 가 "lo"(자기 자신)면 무조건 True
     #   - rules 중 하나라도 맞으면 True
     #   - 아무것도 안 맞으면 False (기본: deny incoming)
-    pass  # 코드 작성 후 삭제
+    if packet["interface"] == "lo":
+        return True
+    for rule in rules:
+        if rule_matches(rule, packet):
+            return True
+    return False
+    # pass  # 코드 작성 후 삭제
 
 
 # TODO 4: 직접 쓰는 테스트 데이터 - SERVER_RULES 기준으로 '들어올 수 있나?'
@@ -54,4 +74,11 @@ def is_allowed(rules: list[dict], packet: dict) -> bool:
 #     - Tailscale 문으로 / 자기 자신(lo)
 #   6줄 이상, 한 줄에 튜플 하나씩!
 MY_CASES = [
+    ("wlan0", "192.168.219.20", 22 , True),
+    ("wlan0", "192.168.219.20", 20, False),
+    ("wlan0", "203.0.113.7", 19, False),
+    ("tailscale0", "100.22.132.20", 22, True),
+    ("lo", "127.0.0.1", 8001, True),
+    ("wlan0", "8.8.8.8", 1, False),
+    ("wlan0", "192.168.219.20", 8001, False)
 ]
