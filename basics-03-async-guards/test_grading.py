@@ -227,6 +227,12 @@ def test_q5_moved_makes_new_point():
     assert q == q5.Point(11, 0)
     assert p == q5.Point(1, 2), "원래 점은 그대로여야 한다"
 
+    # 넘겨받은 point 를 써야 한다 (Point(1, 2) 로 고정하면 여기서 걸린다)
+    r = q5.Point(5, 7)
+    assert q5.moved(r, 1, 1) == q5.Point(6, 8), "넘겨받은 point 에서 옮겨야 한다"
+    assert q5.moved(r, -5, 0) == q5.Point(0, 7)
+    assert r == q5.Point(5, 7), "원래 점은 그대로여야 한다"
+
 
 # -- Q6. create_task --
 
