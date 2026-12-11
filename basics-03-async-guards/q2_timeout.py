@@ -19,13 +19,26 @@ async def ask(seconds_needed: float, limit: float) -> str:
     #             async with asyncio.timeout(limit):
     #                 asyncio.sleep(seconds_needed) 를 await 한다
     #         except TimeoutError: 이면 return "시간 초과"
+    try:
+        async with asyncio.timeout(limit):
+            await asyncio.sleep(seconds_needed)
+    except TimeoutError:
+        return "시간 초과"
 
     # TODO 2: try 를 무사히 지나왔으면 return "ok"
-    pass  # 코드 작성 후 삭제
+    return "ok"
+
+    # pass  # 코드 작성 후 삭제
 
 
 async def ask_many(needs: list[float], limit: float) -> list[str]:
     # TODO 3: Q1 all_at_once 와 같은 모양
     #         주문서 리스트 → for 로 ask(seconds_needed, limit) 를 append (await 없이)
     #         → asyncio.gather(*jobs) 를 await → list(...) 로 return
-    pass  # 코드 작성 후 삭제
+    jobs = []
+    for seconds_needed in needs:
+        jobs.append(ask(seconds_needed, limit))
+
+    result = await asyncio.gather(*jobs)
+    return list(result)
+    # pass  # 코드 작성 후 삭제

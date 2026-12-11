@@ -22,13 +22,18 @@ async def count_forever(ticks: list, interval: float) -> None:
 
 async def work_while_counting(work_seconds: float, interval: float) -> int:
     # TODO 1: 빈 리스트 ticks 를 만든다.
+    ticks = []
 
     # TODO 2: helper = asyncio.create_task(count_forever(ticks, interval))
     #         (await count_forever(...) 로 쓰면 영원히 안 끝난다!)
+    helper = asyncio.create_task(count_forever(ticks, interval))
 
     # TODO 3: 나는 asyncio.sleep 으로 work_seconds 초 동안 '일한다' (await)
+    await asyncio.sleep(work_seconds)
 
     # TODO 4: helper.cancel() 로 아르바이트생을 멈춘다.
+    helper.cancel()
 
     # TODO 5: len(ticks) 를 return 한다.
-    pass  # 코드 작성 후 삭제
+    return len(ticks)
+    # pass  # 코드 작성 후 삭제

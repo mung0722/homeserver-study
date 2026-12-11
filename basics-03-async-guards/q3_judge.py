@@ -32,15 +32,26 @@ def down(detail: str) -> dict:
 
 def judge(reply: dict | None) -> dict:
     # TODO 1: reply 가 None 이면 return down("연결 실패")
+    if reply is None:
+        return down("연결 실패")
 
     # TODO 2: reply["code"] 가 200 이 아니면 return down(f"HTTP {reply['code']}")
+    if reply["code"] != 200:
+        return down(f"HTTP {reply['code']}")
 
     # TODO 3: body = reply["body"]
     #         body 가 dict 가 아니면 return down("JSON 아님")
     #         (힌트: isinstance(body, dict) 는 body 가 dict 일 때 True)
+    body = reply["body"]
+    if not isinstance(body, dict):
+        return down("JSON 아님")
 
     # TODO 4: status = body.get("status")
     #         status 가 "ok" 도 아니고 "degraded" 도 아니면 return down("알 수 없는 상태")
+    status = body.get("status")
+    if status != "ok" and status != "degraded":
+        return down("알 수 없는 상태")
 
     # TODO 5: return {"status": status, "detail": body.get("last_job")}
-    pass  # 코드 작성 후 삭제
+    return {"status": status, "detail": body.get("last_job")}
+    # pass  # 코드 작성 후 삭제
