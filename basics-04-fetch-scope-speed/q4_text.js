@@ -15,5 +15,6 @@ function showMessage(elementId, message) {
     const element = document.getElementById(elementId);
 
     // FIX: 이 줄이 위험하다. 안전한 방법으로 바꾼다
-    element.innerHTML = message;
+    // element.innerHTML = message;
+    element.textContent = message;
 }

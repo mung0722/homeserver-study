@@ -31,33 +31,57 @@ REAL_PREFIXES = ("en", "eth", "wl")
 
 def sum_real(cards: dict[str, int]) -> int:
     # TODO 1: 합계를 0 으로 시작한다
+    total = 0
     # TODO 2: cards.items() 로 이름과 총량을 꺼내서
     #         이름이 REAL_PREFIXES 로 시작하지 않으면 continue
     #         (startswith 에 튜플을 주면 '이 중 하나로 시작하면 True')
+    for card, speed in cards.items():
+        if not card.startswith(REAL_PREFIXES):
+            continue
+
     # TODO 3: 진짜 랜카드면 합계에 더하고, 마지막에 return
-    pass  # 코드 작성 후 삭제
+        total += speed
+    return total
+    # pass  # 코드 작성 후 삭제
 
 
 def speed(before: int, now: int, seconds: float) -> float:
     # TODO 4: seconds 가 0 이하면 0 을 return
+    if seconds <= 0:
+        return 0
     # TODO 5: (now - before) / seconds 를 계산하고
     #         max(0, 값) 으로 음수를 막아서 return
-    pass  # 코드 작성 후 삭제
+    cal = (now - before) / seconds
+    return max(0, cal)
+    # pass  # 코드 작성 후 삭제
 
 
 def speeds_from_samples(samples: list[tuple[float, int]]) -> list[float]:
     # TODO 6: 결과를 담을 빈 리스트를 만든다
+    result = []
     # TODO 7: '바로 전 샘플'을 기억할 변수를 None 으로 만든다
     #         (반복문 '밖'에 둘까, '안'에 둘까? 이게 이 문제의 핵심!)
+    sample = None
     # TODO 8: samples 를 (시각, 총량) 으로 하나씩 꺼내서
     #         전 샘플이 None 이 아니면 speed(...) 를 계산해서 결과에 append
     #         그리고 지금 샘플을 '전 샘플'로 기억해 둔다
+    for time, total in samples:
+        if sample is not None:
+            result.append(speed(sample[1], total, time - sample[0]))
+        sample = (time, total)
     # TODO 9: 결과를 return
-    pass  # 코드 작성 후 삭제
+    return result
+    # pass  # 코드 작성 후 삭제
 
 
 def format_speed(bytes_per_second: float) -> str:
     # TODO 10: kb = bytes_per_second / 1024
+    kb = bytes_per_second / 1024
     # TODO 11: kb 가 1024 보다 작으면 f"{kb:.1f} KB/s" 를 return
+    if kb < 1024:
+        return f"{kb:.1f} KB/s"
     # TODO 12: 아니면 mb 로 한 번 더 나눠서 f"{mb:.1f} MB/s" 를 return
-    pass  # 코드 작성 후 삭제
+    else:
+        mb = kb / 1024
+        return f"{mb:.1f} MB/s"
+    # pass  # 코드 작성 후 삭제

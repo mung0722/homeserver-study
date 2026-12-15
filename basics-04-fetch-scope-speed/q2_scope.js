@@ -18,12 +18,13 @@ function setText(elementId, text) {
 
 function showCount(data) {
     setText("count", `${data.count}개`);
+    setText("total", `합계 ${data.total}`);
 }
 
 // FIX 1: 이 줄은 왜 터질까? data 는 어디에서만 있을까?
-setText("total", `합계 ${data.total}`);
+// setText("total", `합계 ${data.total}`);
 
 
 // 시작
 // FIX 2: 여기에 showCount 를 부르는 줄을 쓴다
-
+showCount({count: 3, total: 10})

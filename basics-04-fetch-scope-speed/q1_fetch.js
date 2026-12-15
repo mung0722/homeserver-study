@@ -15,18 +15,26 @@
 
 async function getJson(url) {
     // TODO 1: fetch(url) 을 await 해서 response 에 담는다
+    const response = await fetch(url);
 
     // TODO 2: response.ok 가 아니면 에러를 던진다
     //         throw new Error(`HTTP ${response.status}`);
-
+    if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+    }
     // TODO 3: response.json() 을 await 해서 return 한다
-
+    return await response.json();
 }
 
 async function checkServer(url) {
     // TODO 4: try { ... } 안에서
     //         getJson(url) 을 await 해서 data 에 담고, data.status 를 return 한다
-
+    try {
+        const data = await getJson(url);
+        return data.status;
+    }
     // TODO 5: catch (error) { ... } 에서 "연결 안 됨" 을 return 한다
-
+    catch (error) {
+        return "연결 안 됨";
+    }
 }
